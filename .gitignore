@@ -1,0 +1,25 @@
+# Dependências e builds
+node_modules/
+out/
+dist/
+.vite/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Segredos e configuração local (nunca versionar)
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.jks
+*.keystore
+keystore.properties
+
+# Ferramentas
+.idea/
+.vscode/
+coverage/

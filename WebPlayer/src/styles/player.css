@@ -1,0 +1,360 @@
+.player {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.player-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  background: #000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.player-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.player-volume {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(6, 10, 14, 0.82);
+  border: 1px solid var(--border-soft);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+  animation: volumeIn 0.15s ease;
+}
+
+@keyframes volumeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.player-volume svg {
+  width: 15px;
+  height: 15px;
+}
+
+.player.has-overlay-header .player-volume {
+  top: 56px;
+}
+
+.player-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-faint);
+  padding: 16px;
+  text-align: center;
+}
+
+.player-placeholder p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.player-error {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 8, 12, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+
+.player-error p {
+  margin: 0;
+  color: #fda4af;
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 320px;
+}
+
+.player-error-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.player-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  flex: none;
+}
+
+.player-header .btn {
+  padding: 5px 10px;
+  font-size: 12.5px;
+}
+
+.player-header .select-field select {
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.player-title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.player-label {
+  flex: none;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.player-title strong {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.select-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.select-field > span {
+  flex: none;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+.select-field select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.media-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 10, 0.86);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  z-index: 50;
+}
+
+.media-modal-inner {
+  width: min(960px, 94vw);
+  max-height: calc(100vh - 48px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+
+.media-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-soft);
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  z-index: 1;
+}
+
+.media-modal-head strong {
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-modal .player-stage {
+  max-height: 62vh;
+}
+
+.player-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(8, 12, 17, 0.82);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--border-soft);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.player-overlay .epg-list {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 10px;
+}
+
+.player-overlay .epg-empty {
+  padding: 12px;
+}
+
+.full-player {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  animation: fullPlayerIn 0.24s ease;
+}
+
+@keyframes fullPlayerIn {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.full-player-inner {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1%;
+}
+
+.full-player .player {
+  flex: 1;
+  min-height: 0;
+}
+
+.full-player .player-stage {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.full-player .player-header {
+  background: transparent;
+}
+
+.player.has-overlay-header {
+  position: relative;
+}
+
+.player.has-overlay-header .player-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  border-bottom: none;
+  background: linear-gradient(180deg, rgba(6, 10, 14, 0.92), rgba(6, 10, 14, 0));
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.player.has-overlay-header .player-header.is-hidden {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.player-close {
+  flex: none;
+}
+
+/* Fullscreen alternativo para WebViews Android (ver MediaPlayer.toggleFullscreen). */
+.player.is-pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: #000;
+}
+
+.player.is-pseudo-fullscreen .player-stage {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+/* Modo TV/controle remoto: ativado pelo app Android em aparelhos leanback/sem toque. */
+html.iptv-tv-mode .player-controls .tv-playpause {
+  display: inline-flex;
+}
+
+.player-controls .tv-playpause {
+  display: none;
+}
+
+/* Em TV, mantém os controles do player visíveis para o D-pad. */
+html.iptv-tv-mode .player.has-overlay-header .player-header.is-hidden {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+html.iptv-tv-mode .tv-focus-ring {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 3px !important;
+}
